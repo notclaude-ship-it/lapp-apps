@@ -47,6 +47,7 @@ La **clé de signature ne quitte jamais le PC** : GitHub ne l'a pas. Le jeton du
   ne sont pas construites.
 - **Relancer à la main** : onglet *Actions* → *Compiler et publier les apps* → *Run workflow*
   (dossier d'une app, ou vide pour toutes).
+- **Infrarouge** : permission `ir` et module `lapp_sdk::ir` (voir `lapp-sdk/README.md`).
 - **Permissions du manifeste** : ne demandez que le nécessaire. `files`, `system`, `desktop` et `install`
   retirent l'isolation par espace de noms utilisateur du bac à sable.
 - **Le PC du store doit être allumé et joignable** au moment de la publication.
