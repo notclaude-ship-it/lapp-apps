@@ -1,0 +1,11 @@
+manifest_version = 1
+id          = "com.moi.spotify"
+name        = "Spotify+"
+version     = "1.0.0"
+arch        = "aarch64"
+exec        = "bin/spotify"
+icon        = "icon.png"
+# display : écran | storage : /data (config et cache du spotifyd intégré) | gpu : OpenGL ES
+# network : pochettes, Spotify Connect, détection du spotifyd de l'hôte (127.0.0.1:4070)
+# mpris : pilotage du spotifyd de l'hôte (D-Bus filtré) | audio : son du spotifyd intégré (PulseAudio)
+permissions = ["display", "storage", "gpu", "network", "audio"]
