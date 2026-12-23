@@ -31,7 +31,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     # Les secrets ne sont pas fournis aux forks : on ne construit que les PR du dépôt lui-même.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -72,8 +72,8 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             apps/*/target
-          key: lapp-${{ runner.os }}-${{ hashFiles('apps/*/Cargo.lock', 'lapp-sdk/**/*.rs') }}
-          restore-keys: lapp-${{ runner.os }}-
+          key: lapp-u2404-${{ runner.os }}-${{ hashFiles('apps/*/Cargo.lock', 'lapp-sdk/**/*.rs') }}
+          restore-keys: lapp-u2404-${{ runner.os }}-
 
       - name: Compiler et publier
         if: steps.apps.outputs.list != ''
