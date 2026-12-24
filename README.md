@@ -52,6 +52,22 @@ La **clé de signature ne quitte jamais le PC** : GitHub ne l'a pas. Le jeton du
   retirent l'isolation par espace de noms utilisateur du bac à sable.
 - **Le PC du store doit être allumé et joignable** au moment de la publication.
 
+## Permissions
+
+| Permission | Effet dans le bac à sable |
+|---|---|
+| `display` | socket Wayland (`WAYLAND_DISPLAY`) + `/dev/dri` |
+| `audio` | sockets PipeWire / PulseAudio |
+| `network` | partage de la pile réseau (`--share-net`) |
+| `files` | système hôte visible sur `/host` (lecture seule, sauf `/host/data` = données de toutes les apps en lecture-écriture) ; l'app tourne sans espace de noms utilisateur, avec `CAP_DAC_READ_SEARCH` pour lire les fichiers de tous les utilisateurs |
+| `system` | `/sys` en lecture-écriture (luminosité, batterie…) et `/dev/snd` (volume) ; comme `files`, l'app tourne sans espace de noms utilisateur |
+| `gpu` | accès au GPU (EGL / OpenGL ES) : nœuds de périphérique du GPU, `/sys` en lecture seule, config EGL ; **partage l'espace de noms réseau** (le pilote NVIDIA Tegra utilise un socket Unix abstrait), donc l'app a de fait accès au réseau |
+| `install` | permet d'installer des apps : `/lapp` (le binaire lapp), `/apps` en écriture et `/etc/lapp` (clés approuvées) ; **à réserver aux apps de confiance** (une app peut ainsi installer n'importe quelle autre app, avec ses permissions) |
+| `mpris` | contrôle des lecteurs multimédia (MPRIS : lecture, pause, volume…) : bus D-Bus de session **filtré** par `xdg-dbus-proxy` (seuls les noms `org.mpris.MediaPlayer2.*` sont accessibles), exposé sur `/run/user/app/bus` ; n'accorde pas l'accès à la session D-Bus complète |
+| `ir` | émetteur infrarouge (`/dev/lirc0`, ou `/dev/spidev0.1` s'il est déclaré `ir-spi`) |
+| `input` | manettes et claviers : `/dev/input` (evdev) + `/run/udev` en lecture seule, pour que SDL liste les manettes (donne la lecture de toutes les entrées clavier/manette : à réserver aux émulateurs/jeux) |
+| `storage` | acceptée par le manifeste, sans effet pour l'instant (`/data` est toujours disponible) |
+
 ## Mise en place (une fois)
 
 - Secret du dépôt `LAPP_STORE_TOKEN` : jeton du store (celui de `/etc/lapp-store.env`).
